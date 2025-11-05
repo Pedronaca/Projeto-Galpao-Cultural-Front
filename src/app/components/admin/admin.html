@@ -1,0 +1,105 @@
+<div class="container">
+    <!-- Header -->
+    <div class="admin-header">
+        <button class="back-button" routerLink="/">←</button>
+        <div class="header-content">
+            <h1>Painel Administrativo</h1>
+            <p class="subtitle">Gerencie todos os empréstimos da biblioteca</p>
+        </div>
+        <div class="header-actions">
+            <button class="btn-export" (click)="exportarDados()">📥 Exportar Dados</button>
+            <button class="btn-refresh" (click)="carregarEmprestimos()">🔄 Atualizar</button>
+            <button class="btn-logout" (click)="logout()">🚪 Sair</button>
+        </div>
+    </div>
+
+    <!-- Estatísticas -->
+    <div class="stats-section">
+        <div class="stat-card">
+            <div class="stat-number">{{ emprestimos.length }}</div>
+            <div class="stat-label">Total de Empréstimos</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number">{{ emprestimosFiltrados.length }}</div>
+            <div class="stat-label">Resultados Filtrados</div>
+        </div>
+    </div>
+
+    <!-- Filtros -->
+    <div class="filters-section">
+        <button class="toggle-filters" (click)="mostrarFiltros = !mostrarFiltros">
+            {{ mostrarFiltros ? '▼' : '▶' }} Filtros de Busca
+        </button>
+
+        <div class="filters-panel" *ngIf="mostrarFiltros">
+            <div class="filter-row">
+                <div class="filter-group">
+                    <label>Telefone</label>
+                    <input type="text" placeholder="Buscar por telefone..." [(ngModel)]="filtroTelefone"
+                        (ngModelChange)="aplicarFiltros()">
+                </div>
+                <div class="filter-group">
+                    <label>Nome</label>
+                    <input type="text" placeholder="Buscar por nome..." [(ngModel)]="filtroNome"
+                        (ngModelChange)="aplicarFiltros()">
+                </div>
+                <div class="filter-group">
+                    <label>Título do Livro</label>
+                    <input type="text" placeholder="Buscar por título..." [(ngModel)]="filtroTitulo"
+                        (ngModelChange)="aplicarFiltros()">
+                </div>
+            </div>
+            <button class="btn-clear-filters" (click)="limparFiltros()">Limpar Filtros</button>
+        </div>
+    </div>
+
+    <!-- Lista de Empréstimos -->
+    <div class="emprestimos-section">
+        <div class="section-header">
+            <h2>Lista de Empréstimos</h2>
+            <span class="count-badge">{{ emprestimosFiltrados.length }} empréstimo(s)</span>
+        </div>
+
+        <div *ngIf="emprestimosFiltrados.length === 0" class="empty-state">
+            <div class="empty-icon">📚</div>
+            <p>Nenhum empréstimo encontrado</p>
+            <p class="empty-subtitle">Use os filtros para buscar ou cadastre um novo empréstimo</p>
+        </div>
+
+        <div class="emprestimos-list">
+            <div class="emprestimo-card" *ngFor="let emprestimo of emprestimosFiltrados">
+                <div class="card-header">
+                    <div class="card-title-group">
+                        <h3 class="livro-titulo">{{ emprestimo.titulo }}</h3>
+                        <span class="card-id">ID: {{ emprestimo.id }}</span>
+                    </div>
+                    <div class="card-date">{{ emprestimo.dataEmprestimo }}</div>
+                </div>
+
+                <div class="card-body">
+                    <div class="info-row">
+                        <span class="info-label">👤 Pessoa:</span>
+                        <span class="info-value">{{ emprestimo.nome }}</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">📱 WhatsApp:</span>
+                        <span class="info-value">{{ emprestimo.telefone }}</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">✍️ Autor:</span>
+                        <span class="info-value">{{ emprestimo.autor }}</span>
+                    </div>
+                </div>
+
+                <div class="card-actions">
+                    <button class="btn-devolver" (click)="devolverLivro(emprestimo)">
+                        ✓ Marcar como Devolvido
+                    </button>
+                    <button class="btn-deletar" (click)="deletarEmprestimo(emprestimo)">
+                        🗑️ Excluir
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

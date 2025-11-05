@@ -1,0 +1,33 @@
+========================================
+  CONFIGURAÇÃO DO BACKEND - GUIA RÁPIDO
+========================================
+
+✅ O QUE FOI FEITO:
+- Frontend configurado para usar HTTP ao invés de localStorage
+- Serviço EmprestimoService criado
+- Componentes atualizados com tratamento de erros
+- Indicadores de carregamento adicionados
+
+📝 PRÓXIMOS PASSOS:
+
+1. CONFIGURE A URL DO BACKEND:
+   Edite: src/environments/environment.ts
+   Altere: apiUrl: 'http://SEU_BACKEND:PORTA/api'
+
+2. SEU BACKEND DEVE TER:
+   POST   /api/emprestimos         - Criar empréstimo
+   GET    /api/emprestimos/buscar?telefone={telefone} - Buscar por telefone
+   DELETE /api/emprestimos/{id}    - Deletar empréstimo
+
+3. CORS:
+   Configure o backend para aceitar requisições de http://localhost:4200
+
+4. TESTE:
+   Execute o projeto e teste as funcionalidades
+
+📄 Veja API_BACKEND.md para detalhes completos dos endpoints!
+
+========================================
+
+
+

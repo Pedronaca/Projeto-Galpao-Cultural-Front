@@ -1,0 +1,68 @@
+<div class="container">
+  <div class="login-card">
+    <div class="header">
+      <button class="back-button" routerLink="/">←</button>
+      <div class="header-content">
+        <h1>🔐 Acesso Administrativo</h1>
+        <p class="subtitle">Faça login para acessar o painel administrativo</p>
+      </div>
+    </div>
+
+    <form (ngSubmit)="fazerLogin()" class="login-form">
+      <!-- Mensagem de erro -->
+      <div class="erro-mensagem" *ngIf="erro">
+        <span class="erro-icon">⚠️</span>
+        {{ erro }}
+      </div>
+
+      <!-- Campo Email -->
+      <div class="field-group">
+        <label for="email">📧 Email</label>
+        <input 
+          type="email" 
+          id="email"
+          placeholder="admin@galpao.com" 
+          [(ngModel)]="email"
+          [disabled]="carregando"
+          required
+          autocomplete="email">
+      </div>
+
+      <!-- Campo Senha -->
+      <div class="field-group">
+        <label for="senha">🔒 Senha</label>
+        <div class="password-input-wrapper">
+          <input 
+            [type]="mostrarSenha ? 'text' : 'password'" 
+            id="senha"
+            placeholder="Digite sua senha" 
+            [(ngModel)]="senha"
+            [disabled]="carregando"
+            required
+            autocomplete="current-password">
+          <button 
+            type="button" 
+            class="toggle-password"
+            (click)="toggleMostrarSenha()"
+            [disabled]="carregando">
+            {{ mostrarSenha ? '👁️' : '👁️‍🗨️' }}
+          </button>
+        </div>
+      </div>
+
+      <!-- Botão de Login -->
+      <button type="submit" class="login-button" [disabled]="carregando">
+        <span *ngIf="!carregando">🔓 Entrar</span>
+        <span *ngIf="carregando">⏳ Verificando...</span>
+      </button>
+    </form>
+
+    <!-- Informações de acesso -->
+    <div class="info-box">
+      <p class="info-title">ℹ️ Credenciais padrão:</p>
+      <p class="info-text">Email: <strong>admin@galpao.com</strong></p>
+      <p class="info-text">Senha: <strong>admin123</strong></p>
+    </div>
+  </div>
+</div>
+
