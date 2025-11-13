@@ -21,6 +21,7 @@
         <input 
           type="email" 
           id="email"
+          name="senha"
           placeholder="admin@galpao.com" 
           [(ngModel)]="email"
           [disabled]="carregando"
@@ -35,6 +36,7 @@
           <input 
             [type]="mostrarSenha ? 'text' : 'password'" 
             id="senha"
+            name="senha"
             placeholder="Digite sua senha" 
             [(ngModel)]="senha"
             [disabled]="carregando"
